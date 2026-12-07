@@ -3,9 +3,9 @@
 (function () {
   var NAV = [
     ["index.html", "ホーム", "HOME"],
-    ["schedule.html", "日程表", "ITINERARY"],
+    ["schedule.html", "日程表", "ITINERARY", "soon"],
     ["checklist.html", "準備リスト", "CHECKLIST"],
-    ["packing.html", "持ち物", "PACKING"],
+    ["packing.html", "持ち物", "PACKING", "soon"],
     ["hongkong.html", "香港について", "ABOUT HONG KONG"],
     ["hotel.html", "ハリウッドホテル", "HOTEL"],
     ["park.html", "ディズニーランド", "DISNEYLAND"],
@@ -13,6 +13,8 @@
     ["budget.html", "費用", "BUDGET"],
     ["history.html", "更新履歴", "HISTORY"]
   ];
+  // 4番目に "soon" を付けたページはメニュー・もくじに SOON の印が付く（ページ側は Coming soon 表示）
+  var soon = function (n) { return n[3] === "soon" ? '<span class="soon-tag">SOON</span>' : ""; };
   // ヘッダーに常に出す近道（PC幅のみ表示）
   var QUICK = ["schedule.html", "checklist.html", "hotel.html", "park.html"];
   var UPDATED = "2026-12-07";
@@ -37,7 +39,7 @@
   // サイドバー（ヘッダーの外に置く）
   var items = NAV.map(function (n, i) {
     return '<li><a href="' + n[0] + '"' + ac(i) + '><span class="no">' + (i === 0 ? "—" : String(i).padStart(2, "0")) +
-      '</span><span><span class="ja">' + n[1] + '</span><span class="en">' + n[2] + "</span></span></a></li>";
+      '</span><span><span class="ja">' + n[1] + soon(n) + '</span><span class="en">' + n[2] + "</span></span></a></li>";
   }).join("");
   var drawer =
     '<div class="scrim" hidden></div>' +
@@ -69,7 +71,7 @@
   if (main) {
     var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">CONTENTS</div><ol>' +
       NAV.map(function (n, i) {
-        return '<li><a href="' + n[0] + '"' + ac(i) + ' title="' + n[1] + '">' + n[2] + "</a></li>";
+        return '<li><a href="' + n[0] + '"' + ac(i) + ' title="' + n[1] + '">' + n[2] + soon(n) + "</a></li>";
       }).join("") + "</ol></nav>";
     main.insertAdjacentHTML("afterend", toc +
       '<footer class="site-foot">最終更新：' + UPDATED + '<br>個人用の非公式まとめです。料金・営業時間などは変わることがあるので、最新の情報は各公式サイトで確認してください。</footer>');

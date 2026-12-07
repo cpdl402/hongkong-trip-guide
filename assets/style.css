@@ -287,3 +287,11 @@ h3 { padding-left: 10px; border-left: 3px solid var(--accent, var(--a-sky)); }
 
 /* 下のもくじは淡い色の帯に */
 .toc { margin-top: 26px; border-top: 0; background: linear-gradient(180deg, rgba(238,242,250,.9), rgba(250,248,243,0)); border-radius: 18px 18px 0 0; }
+/* ================= Coming soon ================= */
+main > section.soon { text-align: center; padding: 46px 22px 40px; --accent: var(--a-gold); }
+.soon-mark { font-family: var(--serif); font-size: 19px; letter-spacing: .2em; color: var(--navy); white-space: nowrap; }
+.soon-mark::before, .soon-mark::after { content: "✦"; color: var(--a-gold); font-size: 14px; margin: 0 8px; vertical-align: 3px; letter-spacing: 0; }
+.soon-title { font-size: 13px; letter-spacing: .2em; color: var(--mute); margin: 6px 0 18px; }
+.soon p:not(.soon-title) { font-size: 14px; color: var(--ink-2); }
+.soon-back { display: inline-block; margin-top: 10px; padding: 10px 22px; border: 1px solid var(--rule); border-radius: 22px; text-decoration: none; font-size: 13px; letter-spacing: .1em; background: #FBFAF7; }
+.soon-tag { display: inline-block; margin-left: 6px; padding: 1px 5px; font-family: var(--sans); font-size: 8.5px; font-weight: 700; letter-spacing: .14em; color: #8A6A1E; background: var(--a-gold); border-radius: 3px; vertical-align: 2px; line-height: 1.5; }
