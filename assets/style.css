@@ -32,14 +32,14 @@ body.drawer-open { overflow: hidden; }
 /* ---------- ヘッダー（backdrop-filterは使わない：固定配置の子要素が枠内に閉じ込められるため） ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 30; height: var(--head-h);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 0 8px 0 18px; background: rgba(250, 248, 243, .97);
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 18px 0 6px; background: rgba(250, 248, 243, .97);
   border-bottom: 1px solid var(--rule);
 }
 .brand { text-decoration: none; color: var(--navy); display: flex; flex-direction: column; line-height: 1.2; }
 .brand .en { font-size: 10px; letter-spacing: .32em; color: var(--mute); }
 .brand .ja { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .12em; }
-.head-links { display: none; gap: 22px; margin-left: auto; margin-right: 14px; }
+.head-links { display: none; gap: 22px; margin-left: auto; }
 .head-links a { font-size: 13px; letter-spacing: .08em; text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 .head-links a[aria-current="page"] { color: var(--navy); border-bottom: 1.5px solid var(--navy); }
 @media (min-width: 900px) { .head-links { display: flex; } }
@@ -53,16 +53,16 @@ body.drawer-open .menu-btn span:nth-child(1) { transform: translateY(7.6px) rota
 body.drawer-open .menu-btn span:nth-child(2) { opacity: 0; }
 body.drawer-open .menu-btn span:nth-child(3) { transform: translateY(-7.6px) rotate(-45deg); }
 
-/* ---------- サイドバー（ハンバーガーで開く） ---------- */
+/* ---------- サイドバー（左上のハンバーガーで、左から開く） ---------- */
 .scrim {
   position: fixed; inset: 0; z-index: 40; background: rgba(42, 35, 64, .35);
   opacity: 0; pointer-events: none; transition: opacity .25s;
 }
 .drawer {
-  position: fixed; top: 0; right: 0; bottom: 0; z-index: 50;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
   width: min(84vw, 340px); background: var(--paper);
-  border-left: 1px solid var(--rule);
-  transform: translateX(100%); transition: transform .28s ease;
+  border-right: 1px solid var(--rule);
+  transform: translateX(-100%); transition: transform .28s ease;
   display: flex; flex-direction: column; overflow-y: auto;
   padding: 22px 0 18px;
 }

@@ -29,9 +29,9 @@
   }).join("");
   var header =
     '<header class="site-header">' +
+    '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>' +
     '<a class="brand" href="index.html"><span class="en">HONG KONG 2027</span><span class="ja">香港旅行のしおり</span></a>' +
     '<nav class="head-links" aria-label="主なページ">' + quick + "</nav>" +
-    '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>' +
     "</header>";
 
   // サイドバー（ヘッダーの外に置く）
