@@ -295,3 +295,15 @@ main > section.soon { text-align: center; padding: 46px 22px 40px; --accent: var
 .soon p:not(.soon-title) { font-size: 14px; color: var(--ink-2); }
 .soon-back { display: inline-block; margin-top: 10px; padding: 10px 22px; border: 1px solid var(--rule); border-radius: 22px; text-decoration: none; font-size: 13px; letter-spacing: .1em; background: #FBFAF7; }
 .soon-tag { display: inline-block; margin-left: 6px; padding: 1px 5px; font-family: var(--sans); font-size: 8.5px; font-weight: 700; letter-spacing: .14em; color: #8A6A1E; background: var(--a-gold); border-radius: 3px; vertical-align: 2px; line-height: 1.5; }
+/* ================= アプリへのリンク ================= */
+.app-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px 38px; }
+dd .app-links, section > .app-links { margin-left: 0; margin-top: 8px; }
+.app-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 14px 6px 8px;
+  border: 1px solid var(--navy); border-radius: 22px; background: var(--card); color: var(--navy);
+  text-decoration: none; font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.app-link .ic { width: 24px; height: 24px; border-radius: 7px; flex: none;
+  background: var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v10M8 11l4 4 4-4M6 19h12'/%3E%3C/svg%3E") center / 16px no-repeat; }
+.app-link .st { font-size: 10px; font-weight: 500; letter-spacing: .08em; color: var(--mute); margin-left: 2px; }
+.app-link:active { background: var(--tint); }
