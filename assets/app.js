@@ -64,18 +64,15 @@
   dr.querySelector(".close-btn").addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
 
-  // ページ送りとフッター
+  // もくじ（全ページ共通。小さい文字で縦に並べる）とフッター
   var main = document.querySelector("main");
   if (main) {
-    var pager = "";
-    if (cur > 0) {
-      var p = NAV[cur - 1], nx = NAV[cur + 1];
-      pager = '<div class="pager">' +
-        '<a href="' + p[0] + '"><span class="en">← PREV</span><span class="ja">' + p[1] + "</span></a>" +
-        (nx ? '<a class="next-p" href="' + nx[0] + '"><span class="en">NEXT →</span><span class="ja">' + nx[1] + "</span></a>" : "") +
-        "</div>";
-    }
-    main.insertAdjacentHTML("afterend", pager +
+    var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">もくじ<span class="en">CONTENTS</span></div><ol>' +
+      NAV.map(function (n, i) {
+        return '<li><a href="' + n[0] + '"' + ac(i) + '><span class="no">' + (i === 0 ? "—" : String(i).padStart(2, "0")) +
+          '</span><span class="ja">' + n[1] + '</span><span class="en">' + n[2] + "</span></a></li>";
+      }).join("") + "</ol></nav>";
+    main.insertAdjacentHTML("afterend", toc +
       '<footer class="site-foot">最終更新：' + UPDATED + '<br>個人用の非公式まとめです。料金・営業時間などは変わることがあるので、最新の情報は各公式サイトで確認してください。</footer>');
   }
 

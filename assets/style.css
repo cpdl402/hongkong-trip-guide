@@ -202,20 +202,20 @@ p { margin: 0 0 10px; }
 .next li { padding: 9px 0; border-top: 1px solid var(--rule-soft); font-size: 14px; display: flex; gap: 10px; }
 .next li .when { flex: none; font-size: 11.5px; color: var(--mute); padding-top: 2px; min-width: 4.5em; }
 .next .more { display: block; text-align: right; font-size: 13px; padding: 8px 0; text-decoration: none; }
-.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (min-width: 640px) { .menu-grid { grid-template-columns: repeat(3, 1fr); } }
-.menu-grid a {
-  display: block; text-decoration: none; background: var(--card); border: 1px solid var(--rule); border-radius: 10px;
-  padding: 14px 14px 12px; min-height: 84px; color: var(--ink);
+
+/* ---------- もくじ（全ページ下部・共通） ---------- */
+.toc { max-width: 760px; margin: 6px auto 0; padding: 0 18px; }
+.toc-head { font-family: var(--serif); font-size: 14px; letter-spacing: .14em; color: var(--navy); padding-bottom: 6px; border-bottom: 1px solid var(--mute); display: flex; align-items: baseline; }
+.toc-head .en { margin-left: auto; font-family: var(--sans); font-size: 9px; letter-spacing: .3em; color: var(--mute); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a {
+  display: grid; grid-template-columns: 28px 1fr auto; align-items: baseline; gap: 0 6px;
+  padding: 9px 2px; border-bottom: 1px dotted var(--rule); text-decoration: none; color: var(--ink-2); font-size: 13.5px;
 }
-.menu-grid a .en { display: block; font-size: 9px; letter-spacing: .26em; color: var(--mute); }
-.menu-grid a .ja { display: block; font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--navy); margin-top: 4px; line-height: 1.4; }
-.menu-grid a .ds { display: block; font-size: 11.5px; color: var(--ink-2); margin-top: 3px; line-height: 1.5; }
+.toc a .no { font-family: var(--serif); font-size: 11.5px; color: var(--mute); }
+.toc a .en { font-size: 9px; letter-spacing: .22em; color: var(--mute); }
+.toc a[aria-current="page"] { color: var(--navy); font-weight: 700; }
+.toc a[aria-current="page"] .ja::after { content: "（このページ）"; font-weight: 400; font-size: 11px; color: var(--mute); }
 
 /* ---------- フッター ---------- */
-.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 760px; margin: 10px auto 0; padding: 0 18px; }
-.pager a { display: block; text-decoration: none; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; background: var(--card); }
-.pager a .en { display: block; font-size: 9.5px; letter-spacing: .24em; color: var(--mute); }
-.pager a .ja { font-family: var(--serif); color: var(--navy); font-size: 14.5px; }
-.pager .next-p { text-align: right; grid-column: 2; }
 .site-foot { max-width: 760px; margin: 26px auto 0; padding: 18px 18px 34px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--mute); line-height: 1.7; }
