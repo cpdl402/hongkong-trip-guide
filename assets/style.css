@@ -36,9 +36,7 @@ body.drawer-open { overflow: hidden; }
   padding: 0 18px 0 6px; background: rgba(250, 248, 243, .97);
   border-bottom: 1px solid var(--rule);
 }
-.brand { text-decoration: none; color: var(--navy); display: flex; flex-direction: column; line-height: 1.2; }
-.brand .en { font-size: 10px; letter-spacing: .32em; color: var(--mute); }
-.brand .ja { font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: .12em; }
+.brand { text-decoration: none; color: var(--navy); font-family: var(--serif); font-size: 15px; font-weight: 500; letter-spacing: .3em; padding: 8px 4px; }
 .head-links { display: none; gap: 22px; margin-left: auto; }
 .head-links a { font-size: 13px; letter-spacing: .08em; text-decoration: none; color: var(--ink-2); padding: 6px 0; }
 .head-links a[aria-current="page"] { color: var(--navy); border-bottom: 1.5px solid var(--navy); }
@@ -203,19 +201,14 @@ p { margin: 0 0 10px; }
 .next li .when { flex: none; font-size: 11.5px; color: var(--mute); padding-top: 2px; min-width: 4.5em; }
 .next .more { display: block; text-align: right; font-size: 13px; padding: 8px 0; text-decoration: none; }
 
-/* ---------- もくじ（全ページ下部・共通） ---------- */
-.toc { max-width: 760px; margin: 6px auto 0; padding: 0 18px; }
-.toc-head { font-family: var(--serif); font-size: 14px; letter-spacing: .14em; color: var(--navy); padding-bottom: 6px; border-bottom: 1px solid var(--mute); display: flex; align-items: baseline; }
-.toc-head .en { margin-left: auto; font-family: var(--sans); font-size: 9px; letter-spacing: .3em; color: var(--mute); }
+/* ---------- もくじ（全ページ下部・共通。英語表記だけを中央に小さく） ---------- */
+.toc { max-width: 760px; margin: 10px auto 0; padding: 22px 18px 4px; border-top: 1px solid var(--rule); text-align: center; }
+.toc-head { font-size: 9px; letter-spacing: .4em; color: var(--mute); margin-bottom: 8px; }
 .toc ol { list-style: none; margin: 0; padding: 0; }
-.toc a {
-  display: grid; grid-template-columns: 28px 1fr auto; align-items: baseline; gap: 0 6px;
-  padding: 9px 2px; border-bottom: 1px dotted var(--rule); text-decoration: none; color: var(--ink-2); font-size: 13.5px;
-}
-.toc a .no { font-family: var(--serif); font-size: 11.5px; color: var(--mute); }
-.toc a .en { font-size: 9px; letter-spacing: .22em; color: var(--mute); }
+.toc a { display: inline-block; padding: 4px 8px; font-size: 10.5px; letter-spacing: .22em; color: var(--ink-2); text-decoration: none; line-height: 1.6; }
 .toc a[aria-current="page"] { color: var(--navy); font-weight: 700; }
-.toc a[aria-current="page"] .ja::after { content: "（このページ）"; font-weight: 400; font-size: 11px; color: var(--mute); }
+.toc a[aria-current="page"]::before { content: "— "; }
+.toc a[aria-current="page"]::after { content: " —"; }
 
 /* ---------- フッター ---------- */
 .site-foot { max-width: 760px; margin: 26px auto 0; padding: 18px 18px 34px; border-top: 1px solid var(--rule); font-size: 11.5px; color: var(--mute); line-height: 1.7; }

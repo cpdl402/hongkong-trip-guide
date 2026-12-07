@@ -30,7 +30,7 @@
   var header =
     '<header class="site-header">' +
     '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>' +
-    '<a class="brand" href="index.html"><span class="en">HONG KONG 2027</span><span class="ja">香港旅行のしおり</span></a>' +
+    '<a class="brand" href="index.html" aria-label="ホーム">HONG KONG 2027</a>' +
     '<nav class="head-links" aria-label="主なページ">' + quick + "</nav>" +
     "</header>";
 
@@ -67,10 +67,9 @@
   // もくじ（全ページ共通。小さい文字で縦に並べる）とフッター
   var main = document.querySelector("main");
   if (main) {
-    var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">もくじ<span class="en">CONTENTS</span></div><ol>' +
+    var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">CONTENTS</div><ol>' +
       NAV.map(function (n, i) {
-        return '<li><a href="' + n[0] + '"' + ac(i) + '><span class="no">' + (i === 0 ? "—" : String(i).padStart(2, "0")) +
-          '</span><span class="ja">' + n[1] + '</span><span class="en">' + n[2] + "</span></a></li>";
+        return '<li><a href="' + n[0] + '"' + ac(i) + ' title="' + n[1] + '">' + n[2] + "</a></li>";
       }).join("") + "</ol></nav>";
     main.insertAdjacentHTML("afterend", toc +
       '<footer class="site-foot">最終更新：' + UPDATED + '<br>個人用の非公式まとめです。料金・営業時間などは変わることがあるので、最新の情報は各公式サイトで確認してください。</footer>');
