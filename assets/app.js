@@ -73,7 +73,7 @@
   var drawer =
     '<div class="scrim" hidden></div>' +
     '<aside class="drawer" id="drawer" aria-label="メニュー" aria-hidden="true">' +
-    '<div class="d-head"><div class="en">MENU</div><div class="ja">もくじ</div></div>' +
+    '<div class="d-head"><div class="en">MENU</div></div>' +
     "<nav><ol>" + items + "</ol></nav>" +
     '<button class="close-btn" type="button">✕ 閉じる</button>' +
     "</aside>";
@@ -95,16 +95,21 @@
   dr.querySelector(".close-btn").addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
 
-  // フッター（ページ下部のもくじはなし。移動はMENUだけ。ユーザー指定）
+  // ページ下部のもくじ（全ページ共通。英語表記だけを中央に小さく、ジャンルごと）とフッター
   var main = document.querySelector("main");
   if (main) {
-    main.insertAdjacentHTML("afterend",
+    var tl = function (n) { return '<li><a href="' + n[0] + '"' + ac(n) + ' title="' + n[1] + '">' + n[2] + soon(n) + "</a></li>"; };
+    var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">CONTENTS</div><ol>' + tl(NAV[0]) + "</ol>" +
+      GROUPS.map(function (g) {
+        return '<div class="toc-grp">' + g + "</div><ol>" + NAV.filter(function (n) { return n[3] === g; }).map(tl).join("") + "</ol>";
+      }).join("") + "</nav>";
+    main.insertAdjacentHTML("afterend", toc +
       '<footer class="site-foot">最終更新：' + UPDATED + '<br>個人用の非公式まとめです。料金・営業時間などは変わることがあるので、最新の情報は各公式サイトで確認してください。</footer>');
   }
 
-  // メニューから移動したら、行き先のページは必ず一番上から表示する
+  // もくじ・メニューから移動したら、行き先のページは必ず一番上から表示する
   // （ブラウザがスクロール位置を覚えていても上書きする。今いるページなら一番上へ戻す）
-  document.querySelectorAll(".drawer a, .site-header a").forEach(function (a) {
+  document.querySelectorAll(".toc a, .drawer a, .site-header a").forEach(function (a) {
     a.addEventListener("click", function (e) {
       var href = a.getAttribute("href");
       var here = location.pathname.split("/").pop() || "index.html";
