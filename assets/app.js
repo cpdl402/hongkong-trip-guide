@@ -105,6 +105,22 @@
       '<footer class="site-foot">最終更新：' + UPDATED + '<br>個人用の非公式まとめです。料金・営業時間などは変わることがあるので、最新の情報は各公式サイトで確認してください。</footer>');
   }
 
+  // もくじ・メニューから移動したら、行き先のページは必ず一番上から表示する
+  // （ブラウザがスクロール位置を覚えていても上書きする。今いるページなら一番上へ戻す）
+  document.querySelectorAll(".toc a, .drawer a, .site-header a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href");
+      var here = location.pathname.split("/").pop() || "index.html";
+      if (href === here) { e.preventDefault(); setOpen(false); window.scrollTo(0, 0); return; }
+      try { sessionStorage.setItem("hk2027:top", "1"); } catch (err) {}
+    });
+  });
+  function goTop() {
+    try { if (sessionStorage.getItem("hk2027:top")) { sessionStorage.removeItem("hk2027:top"); window.scrollTo(0, 0); } } catch (err) {}
+  }
+  goTop();
+  window.addEventListener("pageshow", goTop);
+
   // チェック状態を端末に保存（data-store="準備リスト名"）
   document.querySelectorAll("[data-store]").forEach(function (list) {
     var key = "hk2027:" + list.getAttribute("data-store");

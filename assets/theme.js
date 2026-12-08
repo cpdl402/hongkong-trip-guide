@@ -7,10 +7,10 @@
   document.documentElement.classList.add("night");
   var m = document.querySelector('meta[name="theme-color"]');
   if (m) m.setAttribute("content", "#1C1F45");
-  // 城とスカイラインの絵を夜版に
+  // 城・スカイライン・ホテルの絵を夜版に
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll('img[src$="castle.svg"], img[src$="skyline.svg"]').forEach(function (i) {
-      i.src = i.getAttribute("src").replace(/(castle|skyline)\.svg$/, "$1-night.svg");
+    document.querySelectorAll('img[src$="castle.svg"], img[src$="skyline.svg"], img[src$="hotel.svg"]').forEach(function (i) {
+      i.src = i.getAttribute("src").replace(/(castle|skyline|hotel)\.svg$/, "$1-night.svg");
     });
   });
 })();
