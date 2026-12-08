@@ -17,7 +17,7 @@
   var soon = function (n) { return n[3] === "soon" ? '<span class="soon-tag">SOON</span>' : ""; };
   // ヘッダーに常に出す近道（PC幅のみ表示）
   var QUICK = ["schedule.html", "checklist.html", "hotel.html", "park.html"];
-  var UPDATED = "2026-12-07";
+  var UPDATED = "2026-12-08";
 
   var file = location.pathname.split("/").pop() || "index.html";
   var cur = NAV.findIndex(function (n) { return n[0] === file; });

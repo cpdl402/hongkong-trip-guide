@@ -240,8 +240,9 @@ body {
   border-radius: 3px 3px 0 0;
 }
 .page-head .en::before { content: "✦ "; color: var(--a-gold); letter-spacing: 0; }
-.page-head.with-art { padding-right: 116px; }
-.page-head .art { right: 14px; bottom: 10px; }
+/* 城の絵は横長なので、文字の右ではなく下に右寄せで置く */
+.page-head.with-art { padding-right: 20px; }
+.page-head .art { position: static; display: block; width: 190px; margin: 12px 0 -4px auto; }
 
 /* 各ブロックを白いカードに。上端に差し色 */
 main > section {
@@ -274,9 +275,9 @@ h3 { padding-left: 10px; border-left: 3px solid var(--accent, var(--a-sky)); }
 
 /* ホーム：城の後ろに淡い光の輪、要点・次にやることもカードに */
 .hero { position: relative; }
-.hero img { position: relative; }
+.hero img { position: relative; width: min(92vw, 400px); }
 .hero::after {
-  content: ""; position: absolute; left: 50%; top: 150px; width: 300px; height: 300px; transform: translateX(-50%);
+  content: ""; position: absolute; left: 50%; top: 120px; width: 340px; height: 260px; transform: translateX(-50%);
   background: radial-gradient(circle, rgba(201,214,240,.75) 0%, rgba(235,201,196,.35) 45%, transparent 70%);
   z-index: -1; border-radius: 50%;
 }
