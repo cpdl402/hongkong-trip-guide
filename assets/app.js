@@ -1,34 +1,58 @@
-/* 共通部品：ヘッダー・サイドバー・ページ送り・フッター・チェック状態の保存。
-   メニューの並びはこの NAV だけで管理する（ページを増やしたらここに1行追加）。 */
+/* 共通部品：ヘッダー・サイドバー（ジャンル別・アイコン付き）・もくじ・フッター・チェック状態の保存。
+   メニューの並びはこの NAV だけで管理する（ページを増やしたらここに1行追加）。
+   [ファイル, 日本語名, 英語名, ジャンル, アイコン, "soon"(任意)] */
 (function () {
   var NAV = [
-    ["index.html", "ホーム", "HOME"],
-    ["schedule.html", "日程表", "ITINERARY", "soon"],
-    ["checklist.html", "準備リスト", "CHECKLIST"],
-    ["packing.html", "持ち物", "PACKING", "soon"],
-    ["hongkong.html", "香港について", "ABOUT HONG KONG"],
-    ["hotel.html", "ハリウッドホテル", "HOTEL"],
-    ["park.html", "ディズニーランド", "DISNEYLAND"],
-    ["access.html", "空港アクセス", "ACCESS"],
-    ["budget.html", "費用", "BUDGET"],
-    ["history.html", "更新履歴", "HISTORY"]
+    ["index.html", "ホーム", "HOME", "", "home"],
+    ["schedule.html", "4日間の全行程", "ITINERARY", "TRAVEL", "cal"],
+    ["checklist.html", "準備リスト", "CHECKLIST", "TRAVEL", "check"],
+    ["packing.html", "持ち物", "PACKING", "TRAVEL", "bag"],
+    ["hongkong.html", "香港基本情報", "HONG KONG BASICS", "TRAVEL", "info"],
+    ["city.html", "市街地観光", "CITY SIGHTSEEING", "TRAVEL", "city"],
+    ["access.html", "空港アクセス", "AIRPORT ACCESS", "TRAVEL", "plane"],
+    ["hotel.html", "ハリウッドホテル", "HOTEL", "DISNEYLAND", "bed"],
+    ["park.html", "パーク情報", "PARK INFO", "DISNEYLAND", "castle"],
+    ["attractions.html", "アトラクション", "ATTRACTIONS", "DISNEYLAND", "star"],
+    ["shows.html", "ショー・パレード", "SHOWS & PARADES", "DISNEYLAND", "spark", "soon"],
+    ["greeting.html", "キャラクター・グリーティング", "GREETINGS", "DISNEYLAND", "heart"],
+    ["map.html", "パークマップ", "PARK MAP", "DISNEYLAND", "map"],
+    ["budget.html", "費用", "BUDGET", "OTHERS", "yen"],
+    ["history.html", "更新履歴", "HISTORY", "OTHERS", "clock"]
   ];
-  // 4番目に "soon" を付けたページはメニュー・もくじに SOON の印が付く（ページ側は Coming soon 表示）
-  var soon = function (n) { return n[3] === "soon" ? '<span class="soon-tag">SOON</span>' : ""; };
+  var ICON = {
+    home: "M3 11l9-7 9 7M5.5 9.5V20h13V9.5M10 20v-5h4v5",
+    cal: "M4 6h16v14H4zM4 10.5h16M8.5 3.5v4M15.5 3.5v4M8 14h2M14 14h2M8 17h2",
+    check: "M10 6.5h10M10 12h10M10 17.5h10M3.8 6.5l1.6 1.6L8 5.4M3.8 12l1.6 1.6L8 10.9M3.8 17.5l1.6 1.6L8 16.4",
+    bag: "M4.5 8h15v12h-15zM9 8V5h6v3M9 11.5v5M15 11.5v5",
+    info: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 10.5v6.5M12 7.2v.6",
+    city: "M3 20h18M5 20v-9h4v9M9 20V4.5h6V20M15 20v-7h4v7M11.5 8h1M11.5 11h1M11.5 14h1",
+    plane: "M21 4L3 11l7 2.8L13 21zM10 13.8L21 4",
+    bed: "M3 18.5V6.5M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14M6.5 10.2a1.6 1.6 0 1 0 .01 0",
+    castle: "M4 20v-8.5h3V8.3l1.5-2.8L10 8.3v3.2h4V8.3l1.5-2.8L17 8.3v3.2h3V20zM10 20v-3.5a2 2 0 0 1 4 0V20M15.5 5.5V3",
+    star: "M12 3.5l2.5 5.4 5.8.7-4.3 4 1.2 5.8L12 16.5l-5.2 2.9 1.2-5.8-4.3-4 5.8-.7z",
+    spark: "M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2",
+    heart: "M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z",
+    map: "M3 6.5l6-2.5 6 2.5 6-2.5v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20",
+    yen: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8.8 7.5L12 12l3.2-4.5M12 12v5.5M9 12.8h6M9 15.5h6",
+    clock: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5.2l3.3 2"
+  };
+  var icon = function (n) {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICON[n[4]] + '"/></svg>';
+  };
+  var soon = function (n) { return n[5] === "soon" ? '<span class="soon-tag">SOON</span>' : ""; };
+  var GROUPS = ["TRAVEL", "DISNEYLAND", "OTHERS"];
   // ヘッダーに常に出す近道（PC幅のみ表示）
-  var QUICK = ["schedule.html", "checklist.html", "hotel.html", "park.html"];
+  var QUICK = ["schedule.html", "checklist.html", "park.html", "map.html"];
   var UPDATED = "2026-12-08";
 
   var file = location.pathname.split("/").pop() || "index.html";
   var cur = NAV.findIndex(function (n) { return n[0] === file; });
   if (cur < 0) cur = 0;
-  var ac = function (i) { return i === cur ? ' aria-current="page"' : ""; };
+  var ac = function (n) { return n[0] === NAV[cur][0] ? ' aria-current="page"' : ""; };
+  var byFile = function (f) { return NAV.filter(function (n) { return n[0] === f; })[0]; };
 
   // ヘッダー
-  var quick = QUICK.map(function (f) {
-    var i = NAV.findIndex(function (n) { return n[0] === f; });
-    return '<a href="' + f + '"' + ac(i) + ">" + NAV[i][1] + "</a>";
-  }).join("");
+  var quick = QUICK.map(function (f) { var n = byFile(f); return '<a href="' + f + '"' + ac(n) + ">" + n[1].replace("4日間の", "") + "</a>"; }).join("");
   var header =
     '<header class="site-header">' +
     '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>' +
@@ -36,10 +60,13 @@
     '<nav class="head-links" aria-label="主なページ">' + quick + "</nav>" +
     "</header>";
 
-  // サイドバー（ヘッダーの外に置く）
-  var items = NAV.map(function (n, i) {
-    return '<li><a href="' + n[0] + '"' + ac(i) + '><span class="no">' + (i === 0 ? "—" : String(i).padStart(2, "0")) +
-      '</span><span><span class="ja">' + n[1] + soon(n) + '</span><span class="en">' + n[2] + "</span></span></a></li>";
+  // サイドバー（ヘッダーの外に置く）。ジャンルごとに見出しを付ける
+  var link = function (n) {
+    return '<li><a href="' + n[0] + '"' + ac(n) + ">" + icon(n) +
+      '<span><span class="ja">' + n[1] + soon(n) + '</span><span class="en">' + n[2] + "</span></span></a></li>";
+  };
+  var items = link(NAV[0]) + GROUPS.map(function (g) {
+    return '<li class="grp">' + g + "</li>" + NAV.filter(function (n) { return n[3] === g; }).map(link).join("");
   }).join("");
   var drawer =
     '<div class="scrim" hidden></div>' +
@@ -66,13 +93,14 @@
   dr.querySelector(".close-btn").addEventListener("click", function () { setOpen(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
 
-  // もくじ（全ページ共通。小さい文字で縦に並べる）とフッター
+  // もくじ（全ページ共通。英語表記だけを中央に小さく、ジャンルごと）とフッター
   var main = document.querySelector("main");
   if (main) {
-    var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">CONTENTS</div><ol>' +
-      NAV.map(function (n, i) {
-        return '<li><a href="' + n[0] + '"' + ac(i) + ' title="' + n[1] + '">' + n[2] + soon(n) + "</a></li>";
-      }).join("") + "</ol></nav>";
+    var tl = function (n) { return '<li><a href="' + n[0] + '"' + ac(n) + ' title="' + n[1] + '">' + n[2] + soon(n) + "</a></li>"; };
+    var toc = '<nav class="toc" aria-label="もくじ"><div class="toc-head">CONTENTS</div><ol>' + tl(NAV[0]) + "</ol>" +
+      GROUPS.map(function (g) {
+        return '<div class="toc-grp">' + g + "</div><ol>" + NAV.filter(function (n) { return n[3] === g; }).map(tl).join("") + "</ol>";
+      }).join("") + "</nav>";
     main.insertAdjacentHTML("afterend", toc +
       '<footer class="site-foot">最終更新：' + UPDATED + '<br>個人用の非公式まとめです。料金・営業時間などは変わることがあるので、最新の情報は各公式サイトで確認してください。</footer>');
   }
@@ -102,14 +130,4 @@
     });
     refresh();
   });
-
-  // 出発までの日数（data-depart="YYYY-MM-DD" が入っていれば表示）
-  var cd = document.querySelector("[data-depart]");
-  if (cd && cd.getAttribute("data-depart")) {
-    var d = new Date(cd.getAttribute("data-depart") + "T00:00:00");
-    var t = new Date(); t.setHours(0, 0, 0, 0);
-    var n = Math.round((d - t) / 86400000);
-    cd.innerHTML = n > 0 ? "出発まであと<b>" + n + "</b>日" : n === 0 ? "<b>今日</b>出発！" : "旅行中・旅行後";
-    cd.hidden = false;
-  }
 })();

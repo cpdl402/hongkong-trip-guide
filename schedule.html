@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FAF8F3">
-<title>日程表｜香港旅行のしおり</title>
+<title>4日間の全行程｜香港旅行のしおり</title>
 <link rel="icon" href="assets/castle.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,37 +16,38 @@
 <main>
 <header class="page-head">
   <div class="en">ITINERARY</div>
-  <h1>日程表</h1>
-  <p>1日目は香港の街、2〜4日目はディズニーランド。時刻は航空券が決まったら入れます。</p>
+  <h1>4日間の全行程</h1>
+  <p>3/4の夜に羽田を出て、3/9の朝に帰ってくる3泊4日（機内2泊）。時刻は香港時間（日本より1時間遅い）。</p>
 </header>
-<section class="soon">
-  <div class="soon-mark">COMING SOON</div>
-  <p class="soon-title">ただいま準備中</p>
-  <p>航空券の時刻や1日目の行き先が決まったら公開します。</p>
-  <a class="soon-back" href="index.html">ホームへ戻る</a>
-</section>
-<template id="draft">
-<!-- 公開前の下書き。公開するときは soon セクションを消して、この中身を template の外に戻す -->
 <section>
-  <div class="day">
-    <div class="label"><div class="d">DAY</div><div class="n">01</div><div class="date">3月 <span class="tag">日未定</span></div></div>
-    <div class="body"><div class="ttl">出発・香港市内観光</div><ol><li><span class="t">未定</span><span>日本の空港 出発（香港エクスプレス・便名未定）</span></li><li><span class="t">未定</span><span>香港国際空港 到着・入国審査（入国カード不要）</span></li><li><span class="t">未定</span><span>空港→ディズニー方面へ移動（<a href="access.html">空港アクセス</a>）</span></li><li><span class="t">未定</span><span>ホテルに荷物を預けて市内へ（チェックイン前でも預けられる）</span></li><li><span class="t">未定</span><span>香港市内観光（候補は<a href="hongkong.html#city">香港について</a>）</span></li><li><span class="t">15:00〜</span><span>ハリウッドホテルにチェックイン</span></li></ol></div>
-  </div>
-  <div class="day">
-    <div class="label"><div class="d">DAY</div><div class="n">02</div><div class="date">3月 <span class="tag">日未定</span></div></div>
-    <div class="body"><div class="ttl">香港ディズニーランド</div><ol><li><span class="t">終日</span><span>香港ディズニーランド（年パスで入園）</span></li><li><span class="t">夜</span><span>夜のショー「モーメンタス」（<a href="park.html#show">詳しく</a>）</span></li></ol></div>
-  </div>
-  <div class="day">
-    <div class="label"><div class="d">DAY</div><div class="n">03</div><div class="date">3月 <span class="tag">日未定</span></div></div>
-    <div class="body"><div class="ttl">香港ディズニーランド</div><ol><li><span class="t">終日</span><span>香港ディズニーランド</span></li></ol></div>
-  </div>
-  <div class="day">
-    <div class="label"><div class="d">DAY</div><div class="n">04</div><div class="date">3月 <span class="tag">日未定</span></div></div>
-    <div class="body"><div class="ttl">ディズニー・帰国</div><ol><li><span class="t">〜11:00</span><span>チェックアウト・荷物をホテルに預ける</span></li><li><span class="t">未定</span><span>香港ディズニーランド（帰りの便の時間次第）</span></li><li><span class="t">未定</span><span>香港国際空港へ移動・出国（香港エクスプレスは<strong>ターミナル2・通路U</strong>でチェックイン）</span></li><li><span class="t">未定</span><span>日本到着（Visit Japan Web のQRコードを用意）</span></li></ol></div>
-  </div>
+  <h2>飛行機<span class="en">FLIGHTS</span></h2>
+  <dl class="kv">
+    <div><dt>行き</dt><dd><strong>3/4（木）23:55 羽田</strong> → 3/5（金）4:15 香港<span class="sub">HK Express UO623・香港はターミナル1に到着</span></dd></div>
+    <div><dt>帰り</dt><dd><strong>3/8（月）23:55 香港</strong> → 3/9（火）4:45 羽田<span class="sub">HK Express UO624・香港はターミナル2から出発</span></dd></div>
+  </dl>
 </section>
-</template>
+<section id="days"></section>
+<section>
+  <h2>市内観光<span class="en">CITY</span></h2>
+  <p>1〜3日目のどこかで、市内で行きたいところがあれば検討する。候補は<a href="city.html">市街地観光</a>。</p>
+</section>
 </main>
+<script src="assets/trip.js"></script>
+<script>
+(function () {
+  var html = '<h2>日ごとの予定<span class="en">DAY BY DAY</span></h2>';
+  TRIP.days.forEach(function (d) {
+    var m = d.date.slice(5).replace("-", "/").replace(/^0/, "").replace("/0", "/");
+    html += '<div class="day" id="' + d.key + '"><div class="label"><div class="d">DAY</div><div class="n">' + d.key.slice(3) +
+      '</div><div class="date">' + m + "（" + d.wd + "）</div></div>" +
+      '<div class="body"><div class="ttl">' + d.title + "</div>" +
+      (d.park ? '<div class="park-hours">パーク ' + d.park + "</div>" : "") +
+      "<ol>" + d.items.map(function (it) { return '<li><span class="t">' + it[0] + "</span><span>" + it[1] + "</span></li>"; }).join("") +
+      "</ol></div></div>";
+  });
+  document.getElementById("days").innerHTML = html;
+})();
+</script>
 <script src="assets/app.js"></script>
 </body>
 </html>

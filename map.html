@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF8F3">
+<title>パークマップ｜香港旅行のしおり</title>
+<link rel="icon" href="assets/castle.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<header class="page-head">
+  <div class="en">PARK MAP</div>
+  <h1>パークマップ</h1>
+  <p>エリアの位置関係をざっくり描いたイメージ図。正確な地図・道順は公式アプリのマップで。</p>
+</header>
+<section>
+  <h2><span class="no">01</span>エリアの位置<span class="en">LANDS</span></h2>
+  <svg class="park-map" viewBox="0 0 360 470" role="img" aria-label="香港ディズニーランドのエリア配置のイメージ図">
+    <defs>
+      <symbol id="mk" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+    </defs>
+    <!-- パークの敷地 -->
+    <path class="ground" d="M30 40 Q20 20 60 18 H300 Q340 18 344 60 V380 Q344 420 300 420 H222 V452 H138 V420 H60 Q16 420 16 380 V70 Q16 46 30 40 Z"/>
+    <!-- 道 -->
+    <path class="road" d="M180 445 V300 M180 300 L180 220 M180 300 L285 300 M180 300 L75 300 M180 215 L282 140 M180 215 L165 125 M165 125 L65 100 M65 100 L62 190 M62 190 L75 290"/>
+    <!-- エリア -->
+    <g class="land">
+      <rect x="18" y="232" width="118" height="128" rx="34"/>
+      <rect x="230" y="246" width="110" height="112" rx="34"/>
+      <rect x="112" y="178" width="136" height="74" rx="30"/>
+      <rect x="228" y="96" width="114" height="84" rx="30"/>
+      <rect x="114" y="74" width="104" height="80" rx="30"/>
+      <rect x="20" y="40" width="96" height="94" rx="30"/>
+      <rect x="18" y="148" width="88" height="74" rx="28"/>
+      <rect x="156" y="318" width="48" height="104" rx="12"/>
+    </g>
+    <!-- 城と広場 -->
+    <circle class="hub" cx="180" cy="290" r="22"/>
+    <path class="castle-ic" d="M169 300 v-9 h3 v-4 l2 -3 2 3 v4 h6 v-4 l2 -3 2 3 v4 h3 v9 z M178 300 v-4 a2 2 0 0 1 4 0 v4 M180 287 v-6"/>
+    <!-- 名前 -->
+    <g class="lbl">
+      <text x="77" y="290">アドベンチャー</text><text x="77" y="305">ランド</text>
+      <text x="285" y="300">トゥモロー</text><text x="285" y="315">ランド</text>
+      <text x="180" y="212">ファンタジーランド</text>
+      <text x="285" y="133">ワールド・オブ・</text><text x="285" y="148">フローズン</text>
+      <text x="166" y="112">トイ・ストーリー</text><text x="166" y="127">ランド</text>
+      <text x="68" y="83">グリズリー</text><text x="68" y="98">・ガルチ</text>
+      <text x="62" y="183">ミスティック</text><text x="62" y="198">・ポイント</text>
+    </g>
+    <text class="lbl main" x="180" y="375" transform="rotate(-90 180 375)">メインストリートUSA</text>
+    <text class="lbl" x="180" y="466">入口</text>
+    <!-- グリーティング -->
+    <g class="meet">
+      <use href="#mk" x="194" y="340" width="16" height="16"/>
+      <use href="#mk" x="142" y="227" width="15" height="15"/>
+      <use href="#mk" x="94" y="48" width="16" height="16"/>
+      <use href="#mk" x="104" y="244" width="16" height="16"/>
+    </g>
+    <text class="lbl note" x="210" y="353" text-anchor="start">ガゼボ</text>
+    <text class="lbl note" x="159" y="239" text-anchor="start">ファンタジー・ガーデン</text>
+  </svg>
+  <p class="map-legend"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></svg> キャラクター・グリーティングの場所（<a href="greeting.html">詳しく</a>）</p>
+  <p class="src">自作のイメージ図で、形や距離は正確ではありません。当日は公式アプリのマップを使う。</p>
+  <div class="app-links"><a class="app-link" href="https://apps.apple.com/app/id1077550649" target="_blank" rel="noopener"><span class="ic"></span>Hong Kong Disneyland<span class="st">App Store</span></a></div>
+</section>
+
+<section>
+  <h2><span class="no">02</span>位置関係のポイント<span class="en">TIPS</span></h2>
+  <ul class="rules">
+    <li>入口から<strong>メインストリートUSA</strong>をまっすぐ進むと、正面に城（キャッスル・オブ・マジカルドリーム）</li>
+    <li>城の前の広場から、<strong>左がアドベンチャーランド、右がトゥモローランド、城の奥がファンタジーランド</strong></li>
+    <li><strong>ワールド・オブ・フローズン</strong>はファンタジーランドのさらに奥</li>
+    <li>トイ・ストーリーランド・グリズリー・ガルチ・ミスティック・ポイントは、パークの奥（外側）にまとまっている</li>
+    <li>ハリウッドホテルへは、入口を出て無料のシャトルバス</li>
+  </ul>
+</section>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

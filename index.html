@@ -14,37 +14,52 @@
 </head>
 <body>
 <main>
-<div class="hero">
+<div class="hero" id="hero">
   <div class="en">HONG KONG DISNEYLAND</div>
   <h1>香港旅行のしおり</h1>
-  <div class="sub">2027年3月上旬 ・ 3泊4日 ・ 2人</div>
-  <img src="assets/castle.svg" alt="城の線画イラスト">
+  <div class="sub">2027.3.4 – 3.9 ・ 3泊4日 ・ 2人</div>
+  <!-- 夕方18時〜朝6時は夜の城に切り替わる（home.js） -->
+  <img id="castle" src="assets/castle.svg" alt="キャッスル・オブ・マジカルドリームのイラスト">
 </div>
-<p class="count" data-depart="" hidden></p>
+
+<!-- 今の状態（準備 → DAY0〜DAY5）。中身は home.js が作る -->
+<section class="status" id="status" aria-live="polite">
+  <h2>いまの状況<span class="en">STATUS</span></h2>
+  <ol class="steps" id="steps"></ol>
+  <div id="status-body"></div>
+</section>
+
+<!-- 準備中に出す「次にやること」（home.js が status の中へ移す） -->
+<template id="todo">
+  <ul class="todo">
+    <li><span class="when">2月中</span><span><strong>パスポートを申請</strong>（受け取りまで約1か月）</span></li>
+    <li><span class="when">出発前</span><span>年パス（学生ゴールド）を購入</span></li>
+    <li><span class="when">出発前</span><span>DPA「Momentous」（3/7分）を購入</span></li>
+    <li><span class="when">出発前</span><span>アプリ4つとeSIMの準備</span></li>
+  </ul>
+  <a class="more" href="checklist.html">準備リストを全部見る →</a>
+</template>
+
+<section class="weather">
+  <h2>香港の天気<span class="en">WEATHER</span></h2>
+  <div id="wx" class="wx"><p class="small-note">読み込み中…</p></div>
+  <p class="src">香港天文台（Hong Kong Observatory）の9日間予報。出発の9日前（2/23ごろ）から旅行中の予報が出ます。</p>
+</section>
 
 <section>
   <h2>旅の要点<span class="en">AT A GLANCE</span></h2>
   <dl class="kv">
-    <div><dt>日程</dt><dd><strong>2027年3月上旬</strong>（3泊4日）<span class="tag">日付未定</span></dd></div>
-    <div><dt>1日目</dt><dd>香港市内観光</dd></div>
-    <div><dt>2〜4日目</dt><dd>香港ディズニーランド</dd></div>
-    <div><dt>飛行機</dt><dd><strong>香港エクスプレス</strong><span class="tag">便は検討中</span></dd></div>
+    <div><dt>日程</dt><dd><strong>3/4（木）夜 〜 3/9（火）朝</strong><span class="sub">3泊4日（ほかに機内2泊）</span></dd></div>
+    <div><dt>飛行機</dt><dd><strong>香港エクスプレス</strong><span class="sub">行き UO623 羽田23:55→香港4:15／帰り UO624 香港23:55→羽田4:45</span></dd></div>
     <div><dt>ホテル</dt><dd><strong>ディズニー・ハリウッド・ホテル</strong><span class="tag ok">予約済み</span></dd></div>
+    <div><dt>パーク</dt><dd>3/5〜3/8 の4日間<span class="sub">市内観光は行きたいところがあれば検討</span></dd></div>
     <div><dt>チケット</dt><dd>年パス（学生ゴールド）を各自で購入</dd></div>
+    <div><dt>モーメンタス</dt><dd>3/7（日）にDPAで鑑賞エリアから</dd></div>
   </dl>
 </section>
-
-<div class="next">
-  <h2>次にやること</h2>
-  <ul>
-    <li><span class="when">2月中</span><span><strong>パスポートを申請</strong>（受け取りまで約1か月）</span></li>
-    <li><span class="when">出発前</span><span>年パス（学生ゴールド）を購入</span></li>
-    <li><span class="when">決まり次第</span><span>航空券を確定（預け荷物20kgも確認）</span></li>
-  </ul>
-  <a class="more" href="checklist.html">準備リストを全部見る →</a>
-</div>
-
 </main>
+<script src="assets/trip.js"></script>
+<script src="assets/home.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

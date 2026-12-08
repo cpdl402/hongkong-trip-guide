@@ -17,55 +17,59 @@
 <header class="page-head">
   <div class="en">PACKING</div>
   <h1>持ち物</h1>
-  <p>香港エクスプレス（LCC）なので、重さとサイズの決まりに注意。</p>
+  <p>香港エクスプレス（LCC）なので、重さとサイズの決まりに注意。チェックはこの端末に保存されます。</p>
 </header>
-<section class="soon">
-  <div class="soon-mark">COMING SOON</div>
-  <p class="soon-title">ただいま準備中</p>
-  <p>荷物のルールと持ち物リストをまとめています。もう少しお待ちください。</p>
-  <a class="soon-back" href="index.html">ホームへ戻る</a>
-</section>
-<template id="draft">
-<!-- 公開前の下書き。公開するときは soon セクションを消して、この中身を template の外に戻す -->
 <section>
   <h2>重さとサイズ<span class="en">BAGGAGE RULES</span></h2>
   <ul class="rules">
-    <li><strong>機内持ち込み：7kg以内</strong>（リュックなど身の回り品と<strong>合計</strong>で7kg）</li>
-    <li>機内持ち込みのサイズ：<strong>56×36×23cm以内</strong></li>
-    <li><strong>預け荷物：20kgまで</strong></li>
+    <li><strong>機内持ち込み：7kg以内</strong>（リュックなど身の回り品と<strong>合計</strong>で7kg）。サイズは<strong>56×36×23cm以内</strong></li>
+    <li><strong>預け荷物（キャリー）：20kgまで</strong></li>
     <li>LCCは空港で重さを量られることがある。お土産で重くなる帰りに注意</li>
   </ul>
-  <div class="note warn"><span class="lbl">注意</span><div>液体（化粧水など）を機内に持ち込むときは100ml以下の容器に入れ、透明な袋にまとめる。</div></div>
+  <div class="note warn"><span class="lbl">注意</span><div>液体（化粧水など）を機内に持ち込むときは100ml以下の容器に入れ、透明な袋にまとめる。モバイルバッテリーは預け荷物に入れられない。</div></div>
 </section>
 
 <section>
-  <h2>絶対に必要<span class="en">MUST</span></h2>
-<div class="progress"><span class="num">0 / 0</span><span class="bar" data-progress="pack-must"><i></i></span></div>
-<ul class="checks compact" data-store="pack-must">
-    <li><label><input type="checkbox" name="passport"><span><span class="it">パスポート</span></span></label></li>
-    <li><label><input type="checkbox" name="ticket"><span><span class="it">航空券（eチケット控え・スマホ）</span></span></label></li>
-    <li><label><input type="checkbox" name="phone"><span><span class="it">スマホ・充電器</span></span></label></li>
-    <li><label><input type="checkbox" name="card"><span><span class="it">クレジットカード（現金の両替は不要）</span></span></label></li>
-    <li><label><input type="checkbox" name="pass"><span><span class="it">年パス（または購入確認画面）</span></span></label></li>
-    <li><label><input type="checkbox" name="student"><span><span class="it">学生証</span></span></label></li>
+  <h2>手荷物<span class="en">CARRY-ON 7kg</span></h2>
+<div class="progress"><span class="num">0 / 0</span><span class="bar" data-progress="pack-carry"><i></i></span></div>
+<ul class="checks compact" data-store="pack-carry">
+    <li><label><input type="checkbox" name="passport"><span><span class="it">パスポート</span><span class="ds">なくしたときのために、<strong>コピーか写真</strong>をとっておく</span></span></label></li>
+    <li><label><input type="checkbox" name="phone"><span><span class="it">スマートフォン・充電器</span><span class="ds">航空券の連携・アプリのインストール・eSIMの設定を済ませておく（<a href="checklist.html">準備リスト</a>）</span></span></label></li>
+    <li><label><input type="checkbox" name="card"><span><span class="it">クレジットカード</span><span class="ds">現金の両替は不要</span></span></label></li>
+    <li><label><input type="checkbox" name="yen"><span><span class="it">日本円</span><span class="ds">日本の空港までの交通費など</span></span></label></li>
+    <li><label><input type="checkbox" name="pass"><span><span class="it">年パス・学生証</span></span></label></li>
+    <li><label><input type="checkbox" name="battery"><span><span class="it">モバイルバッテリー</span><span class="ds"><strong>1人2個まで・100Wh以下</strong>。機内での使用と充電は禁止</span></span></label></li>
+    <li><label><input type="checkbox" name="umbrella"><span><span class="it">折りたたみ傘</span></span></label></li>
+</ul>
+  <h3>必要なら</h3>
+<ul class="checks compact" data-store="pack-opt">
+    <li><label><input type="checkbox" name="insurance"><span><span class="it">海外旅行保険の証書</span><span class="ds">加入した場合</span></span></label></li>
+    <li><label><input type="checkbox" name="camera"><span><span class="it">カメラ</span></span></label></li>
+    <li><label><input type="checkbox" name="plug"><span><span class="it">変換プラグ</span><span class="ds">香港はBFタイプ（四角い3本ピン）。<strong>ホテルにケーブルあり</strong></span></span></label></li>
+    <li><label><input type="checkbox" name="earphone"><span><span class="it">イヤホン</span></span></label></li>
 </ul>
 </section>
 
 <section>
-  <h2>あると安心<span class="en">NICE TO HAVE</span></h2>
-<div class="progress"><span class="num">0 / 0</span><span class="bar" data-progress="pack-nice"><i></i></span></div>
+  <h2>キャリー<span class="en">CHECKED BAG 20kg</span></h2>
+<div class="progress"><span class="num">0 / 0</span><span class="bar" data-progress="pack-bag"><i></i></span></div>
+<ul class="checks compact" data-store="pack-bag">
+    <li><label><input type="checkbox" name="clothes"><span><span class="it">衣類</span><span class="ds">ホテルに<strong>寝間着はなく、ランドリーもない</strong>ので、寝間着と日数分の着替えを持っていく。朝晩用の薄手の上着と、歩きやすい靴も</span></span></label></li>
+    <li><label><input type="checkbox" name="toiletry"><span><span class="it">洗面・衛生用品</span><span class="ds">香港の行政の指示で、歯ブラシなどの<strong>使い捨てアメニティは置いていない</strong>（一応販売はある）。シャンプー・リンス・ボディソープは部屋にある</span></span></label></li>
+    <li><label><input type="checkbox" name="medicine"><span><span class="it">薬・健康用品</span><span class="ds">常備薬など</span></span></label></li>
+</ul>
+  <div class="note"><span class="lbl">MEMO</span><div>虫よけは不要。3月はまだサンドフライ（刺す小さな虫）が出ない時期で、現地にも自由に使える虫よけがある。</div></div>
+</section>
+
+<section>
+  <h2>あると便利<span class="en">NICE TO HAVE</span></h2>
 <ul class="checks compact" data-store="pack-nice">
-    <li><label><input type="checkbox" name="plug"><span><span class="it">変換プラグ</span><span class="ds">香港は<strong>BFタイプ</strong>（四角い3本ピン）</span></span></label></li>
-    <li><label><input type="checkbox" name="battery"><span><span class="it">モバイルバッテリー</span><span class="ds"><strong>預け荷物NG・機内持ち込みのみ</strong>。香港発の便は<strong>1人2個まで・機内での使用と充電は禁止</strong>・頭上の棚に入れない</span></span></label></li>
-    <li><label><input type="checkbox" name="medicine"><span><span class="it">常備薬</span></span></label></li>
-    <li><label><input type="checkbox" name="insurance"><span><span class="it">海外旅行保険の証書（加入した場合）</span></span></label></li>
-    <li><label><input type="checkbox" name="clothes"><span><span class="it">着替え（3泊分）・洗面用具</span></span></label></li>
-    <li><label><input type="checkbox" name="jacket"><span><span class="it">薄手の上着（朝晩・冷房対策）</span></span></label></li>
-    <li><label><input type="checkbox" name="umbrella"><span><span class="it">折りたたみ傘・雨具（パーク用）</span></span></label></li>
-    <li><label><input type="checkbox" name="shoes"><span><span class="it">歩きやすい靴</span></span></label></li>
+    <li><label><input type="checkbox" name="mask"><span><span class="it">アイマスク・ネックピロー</span><span class="ds">行きも帰りも夜の便なので機内で寝る用</span></span></label></li>
+    <li><label><input type="checkbox" name="ecobag"><span><span class="it">エコバッグ</span></span></label></li>
+    <li><label><input type="checkbox" name="ziploc"><span><span class="it">ジップロック・ビニール袋</span></span></label></li>
+    <li><label><input type="checkbox" name="pen"><span><span class="it">ボールペン</span></span></label></li>
 </ul>
 </section>
-</template>
 </main>
 <script src="assets/app.js"></script>
 </body>
