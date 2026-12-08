@@ -361,6 +361,15 @@ dd .app-links, section > .app-links { margin-left: 0; margin-top: 8px; }
 /* 英字だけの見出し（ホームの STATUS） */
 h2.h-en { font-family: var(--serif); letter-spacing: .32em; font-size: 17px; }
 
+/* 比較表（年パスのランク） */
+.cmp-wrap { overflow-x: auto; margin: 10px 0 12px; }
+.cmp { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 330px; }
+.cmp th, .cmp td { padding: 8px 6px; border-bottom: 1px solid var(--rule-soft); text-align: center; vertical-align: top; line-height: 1.5; }
+.cmp thead th { font-family: var(--serif); color: var(--navy); font-weight: 600; border-bottom: 1.5px solid var(--purple); }
+.cmp tbody th { text-align: left; font-weight: 500; color: var(--ink-2); white-space: nowrap; font-size: 12px; }
+.cmp td small { display: block; font-size: 11px; color: var(--mute); }
+.cmp td.on { background: var(--lav); font-weight: 700; color: var(--navy); }
+
 /* ================= 夜（18時〜6時）：ページ全体を夜の配色に（assets/theme.js が html に .night を付ける） ================= */
 html.night {
   --paper: #1C1F45; --card: #252A57; --ink: #ECE8F6; --ink-2: #C9C3E0; --mute: #9A94B8;
