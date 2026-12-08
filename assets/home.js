@@ -1,5 +1,5 @@
-/* ホーム：昼夜で城を切り替え、STATUS（出発前 → DAY0〜DAY5）と天気を表示する。
-   確認用：?date=2027-03-05 で日付を、?night=1 / ?night=0 で昼夜を強制できる。 */
+/* ホーム：STATUS（出発前 → DAY0〜DAY5）と天気を表示する。
+   確認用：?date=2027-03-05 で日付を（昼夜は ?night=1 / ?night=0）。 */
 (function () {
   var q = new URLSearchParams(location.search);
   var now = new Date();
@@ -8,13 +8,7 @@
   var today = q.get("date") || ymd(now);
   var md = function (s) { return +s.slice(5, 7) + "/" + +s.slice(8, 10); };
 
-  // 昼と夜（18時〜6時は夜）
-  var h = now.getHours();
-  var night = q.has("night") ? q.get("night") === "1" : (h >= 18 || h < 6);
-  if (night) {
-    document.getElementById("hero").classList.add("night");
-    document.getElementById("castle").src = "assets/castle-night.svg";
-  }
+  // 昼と夜の切り替えは assets/theme.js（ページ全体）
 
   // STATUS（いまの段階）
   var days = TRIP.days;

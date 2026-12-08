@@ -292,12 +292,6 @@ dd .app-links, section > .app-links { margin-left: 0; margin-top: 8px; }
 .park-hours { display: inline-block; font-size: 12px; color: var(--purple); border: 1px solid var(--purple-2); border-radius: 12px; padding: 1px 10px; margin: 0 0 6px; }
 
 /* ================= ホーム：昼夜・状況・天気 ================= */
-.hero.night { background: radial-gradient(1.2px 1.2px at 12% 22%, #fff 60%, transparent), radial-gradient(1px 1px at 82% 14%, #fff 60%, transparent),
-  radial-gradient(1.4px 1.4px at 70% 40%, #F6D981 60%, transparent), radial-gradient(1px 1px at 25% 48%, #fff 60%, transparent),
-  radial-gradient(1.2px 1.2px at 90% 55%, #fff 60%, transparent), #1F2350;
-  border-radius: 0 0 22px 22px; margin: 0 -18px 18px; padding: 30px 18px 18px; }
-.hero.night .en, .hero.night .sub { color: #C9C3E4; }
-.hero.night h1 { color: #F3E4B6; }
 .hero img { margin-top: 18px; }
 
 .steps { list-style: none; display: flex; gap: 4px; padding: 0; margin: 0 0 14px; overflow-x: auto; }
@@ -364,3 +358,37 @@ dd .app-links, section > .app-links { margin-left: 0; margin-top: 8px; }
 
 /* 英字だけの見出し（ホームの STATUS） */
 h2.h-en { font-family: var(--serif); letter-spacing: .32em; font-size: 17px; }
+
+/* ================= 夜（18時〜6時）：ページ全体を夜の配色に（assets/theme.js が html に .night を付ける） ================= */
+html.night {
+  --paper: #1C1F45; --card: #252A57; --ink: #ECE8F6; --ink-2: #C9C3E0; --mute: #9A94B8;
+  --rule: #3B4072; --rule-soft: #2F3462; --navy: #F3E4B6; --navy-2: #E2CF96; --tint: #2A2F5E;
+  --purple: #B9A2F0; --purple-2: #9C86DA; --lav: #33306A;
+  color-scheme: dark;
+}
+html.night body { background:
+  radial-gradient(1.2px 1.2px at 8% 6%, #fff 60%, transparent), radial-gradient(1px 1px at 86% 4%, #fff 60%, transparent),
+  radial-gradient(1.4px 1.4px at 66% 11%, #F6D981 60%, transparent), radial-gradient(1px 1px at 24% 15%, #fff 60%, transparent),
+  radial-gradient(1.2px 1.2px at 93% 17%, #fff 60%, transparent), var(--paper);
+  background-repeat: no-repeat; }
+html.night .site-header { background: rgba(28, 31, 69, .97); box-shadow: 0 6px 18px -14px rgba(0,0,0,.8); }
+html.night .scrim { background: rgba(8, 9, 28, .55); }
+html.night .tag.ok { color: #1C1F45; }
+html.night h2 .no, html.night .steps li.on, html.night .today .k, html.night .wx-day .tr, html.night .ride-key li::before { color: #1C1F45; }
+html.night .checks input:checked::after { border-color: #1C1F45; }
+html.night .app-link .ic { background-color: var(--purple); }
+html.night .park-map .m-ground { fill: #262B58; }
+html.night .park-map .m-edge { stroke: #4A4F84; }
+html.night .park-map .m-green path { fill: #2C4448; }
+html.night .park-map .m-water path { fill: #2E4677; }
+html.night .park-map .m-plaza path { fill: #343A6E; }
+html.night .park-map .m-path path { stroke: #4B5288; }
+html.night .park-map .m-bld path { fill: #333863; stroke: #3F4574; }
+html.night .park-map .m-attr path { fill: #4A3F86; }
+html.night .park-map .m-attr path.castle { fill: #F3E4B6; stroke: #F3E4B6; }
+html.night .park-map .m-land, html.night .park-map .m-castle { stroke: #262B58; }
+html.night .park-map .m-ride circle { stroke: #1C1F45; }
+html.night .park-map .m-ride text { fill: #1C1F45; }
+html.night .park-map .m-meet { fill: #6B4A7E; }
+html.night .park-map .m-north circle { fill: #252A57; }
+html.night .map-legend .ico { fill: #6B4A7E; }
