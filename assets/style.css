@@ -237,7 +237,7 @@ body { background: var(--paper); }
 .page-head .en::before { content: "✦ "; color: var(--purple-2); letter-spacing: 0; }
 /* 城の絵は横長なので、文字の右ではなく下に右寄せで置く */
 .page-head.with-art { padding-right: 20px; }
-.page-head .art { position: static; display: block; width: 190px; margin: 12px 0 -4px auto; }
+.page-head .art { position: static; display: block; width: 130px; margin: 12px 0 -4px auto; }
 
 /* 各ブロックを白いカードに。差し色は虹色にせず、20周年の紫1色（ユーザー指定） */
 main > section {
@@ -267,7 +267,7 @@ h3 { padding-left: 10px; border-left: 3px solid var(--purple-2); }
 
 /* ホーム：城（背景の光の輪は虹色に見えるのでなし）、要点・次にやることもカードに */
 .hero { position: relative; }
-.hero img { position: relative; width: min(92vw, 400px); }
+.hero img { position: relative; width: min(78vw, 320px); }
 .hero h1 { position: relative; }
 .next { border-radius: 16px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .next::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--purple); }
