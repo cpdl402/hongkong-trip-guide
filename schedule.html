@@ -36,11 +36,11 @@
 <script src="assets/trip.js"></script>
 <script>
 (function () {
-  var html = '<h2>日ごとの予定<span class="en">DAY BY DAY</span></h2>';
+  var html = '<h2>予定<span class="en">DAY BY DAY</span></h2>';
   TRIP.days.forEach(function (d) {
     var m = d.date.slice(5).replace("-", "/").replace(/^0/, "").replace("/0", "/");
-    html += '<div class="day" id="' + d.key + '"><div class="label"><div class="d">DAY</div><div class="n">' + d.key.slice(3) +
-      '</div><div class="date">' + m + "（" + d.wd + "）</div></div>" +
+    html += '<div class="day" id="' + d.key + '"><div class="label"><div class="n">' + m +
+      '</div><div class="date">' + d.wd + "曜日</div></div>" +
       '<div class="body"><div class="ttl">' + d.title + "</div>" +
       (d.park ? '<div class="park-hours">パーク ' + d.park + "</div>" : "") +
       "<ol>" + d.items.map(function (it) { return '<li><span class="t">' + it[0] + "</span><span>" + it[1] + "</span></li>"; }).join("") +

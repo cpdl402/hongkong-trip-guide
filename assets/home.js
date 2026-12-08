@@ -1,4 +1,4 @@
-/* ホーム：STATUS（出発前 → DAY0〜DAY5）と天気を表示する。
+/* ホーム：STATUS（出発前 → 旅行中の各日）と天気を表示する。
    確認用：?date=2027-03-05 で日付を（昼夜は ?night=1 / ?night=0）。 */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -18,7 +18,7 @@
 
   var steps = ['<li class="' + (phase === "prep" ? "on" : "done") + '">出発前</li>'].concat(days.map(function (d, i) {
     var c = phase === "trip" && i === idx ? "on" : (phase === "after" || (phase === "trip" && i < idx)) ? "done" : "";
-    return '<li class="' + c + '">' + d.key + "<small>" + md(d.date) + "</small></li>";
+    return '<li class="' + c + '">' + md(d.date) + "<small>" + d.wd + "</small></li>";
   }));
   document.getElementById("steps").innerHTML = steps.join("");
 
@@ -29,7 +29,7 @@
     body.appendChild(document.getElementById("todo").content.cloneNode(true));
   } else if (phase === "trip") {
     var d = days[idx];
-    body.innerHTML = '<p class="today"><span class="k">' + d.key + "</span>" + md(d.date) + "（" + d.wd + "）<strong>" + d.title + "</strong></p>" +
+    body.innerHTML = '<p class="today"><span class="k">' + md(d.date) + "（" + d.wd + "）</span><strong>" + d.title + "</strong></p>" +
       (d.park ? '<div class="park-hours">パーク ' + d.park + "</div>" : "") +
       '<ol class="today-list">' + d.items.map(function (it) { return '<li><span class="t">' + it[0] + "</span><span>" + it[1] + "</span></li>"; }).join("") + "</ol>" +
       '<a class="more" href="schedule.html#' + d.key + '">スケジュールを見る →</a>';

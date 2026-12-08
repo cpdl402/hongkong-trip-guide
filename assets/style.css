@@ -152,9 +152,9 @@ p { margin: 0 0 10px; }
 
 /* 日程 */
 .day { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; margin-bottom: 22px; }
-.day .label { border-top: 1.5px solid var(--navy); padding-top: 6px; }
+.day .label { border-top: 1.5px solid var(--purple); padding-top: 6px; }
 .day .label .d { font-family: var(--serif); font-size: 10px; letter-spacing: .3em; color: var(--mute); }
-.day .label .n { font-family: var(--serif); font-size: 30px; line-height: 1.1; color: var(--navy); }
+.day .label .n { font-family: var(--serif); font-size: 26px; letter-spacing: .02em; white-space: nowrap; line-height: 1.1; color: var(--navy); }
 .day .label .date { font-size: 12px; color: var(--ink-2); margin-top: 4px; }
 .day .body { border-top: 1px solid var(--rule); padding-top: 6px; }
 .day .ttl { font-family: var(--serif); font-weight: 600; font-size: 16px; color: var(--navy); margin-bottom: 4px; }
@@ -247,8 +247,6 @@ h3 { padding-left: 10px; border-left: 3px solid var(--purple-2); }
 .facts { background: none; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0; }
 .note { background: none; border-left-color: var(--purple-2); padding: 6px 0 6px 14px; }
 .card { border-top: 1px solid var(--rule); padding: 12px 0 14px; }
-.day .label { border-top: 0; background: var(--lav); border-radius: 12px; padding: 8px 0; text-align: center; align-self: start; }
-.day .label .d { letter-spacing: .2em; }
 .progress .bar { height: 6px; border-radius: 3px; }
 .progress .bar i { background: var(--purple); border-radius: 3px; }
 .checks input { border-color: var(--purple); }
