@@ -1,4 +1,4 @@
-/* ホーム：昼夜で城を切り替え、いまの状況（準備 → DAY0〜DAY5）と天気を表示する。
+/* ホーム：昼夜で城を切り替え、STATUS（出発前 → DAY0〜DAY5）と天気を表示する。
    確認用：?date=2027-03-05 で日付を、?night=1 / ?night=0 で昼夜を強制できる。 */
 (function () {
   var q = new URLSearchParams(location.search);
@@ -16,13 +16,13 @@
     document.getElementById("castle").src = "assets/castle-night.svg";
   }
 
-  // いまの状況
+  // STATUS（いまの段階）
   var days = TRIP.days;
   var idx = -1;
   days.forEach(function (d, i) { if (d.date === today) idx = i; });
   var phase = today < TRIP.depart ? "prep" : idx >= 0 ? "trip" : "after";
 
-  var steps = ['<li class="' + (phase === "prep" ? "on" : "done") + '">準備</li>'].concat(days.map(function (d, i) {
+  var steps = ['<li class="' + (phase === "prep" ? "on" : "done") + '">出発前</li>'].concat(days.map(function (d, i) {
     var c = phase === "trip" && i === idx ? "on" : (phase === "after" || (phase === "trip" && i < idx)) ? "done" : "";
     return '<li class="' + c + '">' + d.key + "<small>" + md(d.date) + "</small></li>";
   }));
@@ -38,7 +38,7 @@
     body.innerHTML = '<p class="today"><span class="k">' + d.key + "</span>" + md(d.date) + "（" + d.wd + "）<strong>" + d.title + "</strong></p>" +
       (d.park ? '<div class="park-hours">パーク ' + d.park + "</div>" : "") +
       '<ol class="today-list">' + d.items.map(function (it) { return '<li><span class="t">' + it[0] + "</span><span>" + it[1] + "</span></li>"; }).join("") + "</ol>" +
-      '<a class="more" href="schedule.html#' + d.key + '">全行程を見る →</a>';
+      '<a class="more" href="schedule.html#' + d.key + '">スケジュールを見る →</a>';
   } else {
     body.innerHTML = '<p class="today"><strong>おかえりなさい！</strong>楽しい旅行でしたか？</p>';
   }

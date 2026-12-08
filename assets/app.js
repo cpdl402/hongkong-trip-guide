@@ -4,7 +4,7 @@
 (function () {
   var NAV = [
     ["index.html", "ホーム", "HOME", "", "home"],
-    ["schedule.html", "4日間の全行程", "ITINERARY", "TRAVEL", "cal"],
+    ["schedule.html", "スケジュール", "SCHEDULE", "TRAVEL", "cal"],
     ["checklist.html", "準備リスト", "CHECKLIST", "TRAVEL", "check"],
     ["packing.html", "持ち物", "PACKING", "TRAVEL", "bag"],
     ["hongkong.html", "香港基本情報", "HONG KONG BASICS", "TRAVEL", "info"],
@@ -52,7 +52,7 @@
   var byFile = function (f) { return NAV.filter(function (n) { return n[0] === f; })[0]; };
 
   // ヘッダー
-  var quick = QUICK.map(function (f) { var n = byFile(f); return '<a href="' + f + '"' + ac(n) + ">" + n[1].replace("4日間の", "") + "</a>"; }).join("");
+  var quick = QUICK.map(function (f) { var n = byFile(f); return '<a href="' + f + '"' + ac(n) + ">" + n[1] + "</a>"; }).join("");
   var header =
     '<header class="site-header">' +
     '<button class="menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>' +
