@@ -216,86 +216,72 @@ p { margin: 0 0 10px; }
 /* ================= 奥行き・メリハリ（のっぺり対策） =================
    紙色の上に白いカードを重ね、城の淡彩（空・薔薇・若葉・金）を順番に差し色として使う。 */
 :root {
-  --a-sky: #C9D6F0; --a-rose: #EBC9C4; --a-sage: #CFE0C6; --a-gold: #EAD9AE;
+
+  /* 差し色は20周年デザインの紫を踏襲（ユーザー指定） */
+  --purple: #4A2392; --purple-2: #8A6CC8; --lav: #F1EAFE;
   --shadow: 0 1px 0 rgba(42,35,64,.04), 0 10px 26px -18px rgba(38,59,122,.35);
 }
-body {
-  background:
-    radial-gradient(900px 420px at 85% -120px, rgba(201,214,240,.45), transparent 70%),
-    radial-gradient(700px 380px at -10% 260px, rgba(235,201,196,.28), transparent 70%),
-    var(--paper);
-  background-attachment: fixed;
-}
+body { background: var(--paper); }
 .site-header { box-shadow: 0 6px 18px -16px rgba(38,59,122,.6); }
 
 /* ページの見出し：淡い色の帯＋飾り線 */
 .page-head {
   margin: 18px 0 22px; padding: 24px 20px 22px; border: 1px solid var(--rule); border-radius: 16px;
-  background: linear-gradient(135deg, #FFFFFF 0%, #F6F3FB 55%, #EEF2FA 100%);
+  background: var(--card);
   box-shadow: var(--shadow); overflow: hidden;
 }
 .page-head::after {
   content: ""; position: absolute; left: 20px; right: 20px; bottom: 0; height: 3px;
-  background: linear-gradient(90deg, var(--a-sky), var(--a-rose), var(--a-gold), var(--a-sage));
-  border-radius: 3px 3px 0 0;
+  background: var(--purple); border-radius: 3px 3px 0 0;
 }
-.page-head .en::before { content: "✦ "; color: var(--a-gold); letter-spacing: 0; }
+.page-head .en::before { content: "✦ "; color: var(--purple-2); letter-spacing: 0; }
 /* 城の絵は横長なので、文字の右ではなく下に右寄せで置く */
 .page-head.with-art { padding-right: 20px; }
 .page-head .art { position: static; display: block; width: 190px; margin: 12px 0 -4px auto; }
 
-/* 各ブロックを白いカードに。上端に差し色 */
+/* 各ブロックを白いカードに。差し色は虹色にせず、20周年の紫1色（ユーザー指定） */
 main > section {
+  --accent: var(--purple);
   background: var(--card); border: 1px solid var(--rule); border-radius: 16px;
   padding: 20px 18px 18px; box-shadow: var(--shadow); position: relative; overflow: hidden;
   margin-bottom: 18px;
 }
-main > section::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent, var(--a-sky)); }
-main > section:nth-of-type(4n+1) { --accent: var(--a-sky); }
-main > section:nth-of-type(4n+2) { --accent: var(--a-rose); }
-main > section:nth-of-type(4n+3) { --accent: var(--a-sage); }
-main > section:nth-of-type(4n+4) { --accent: var(--a-gold); }
+main > section::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--purple); }
 h2 { border-bottom: 1px solid var(--rule); }
 h2 .no {
   display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 15px;
-  background: var(--accent, var(--a-sky)); color: var(--navy); font-family: var(--serif); font-size: 13px;
+  background: var(--purple); color: #fff; font-family: var(--serif); font-size: 13px;
   align-self: center;
 }
-h3 { padding-left: 10px; border-left: 3px solid var(--accent, var(--a-sky)); }
+h3 { padding-left: 10px; border-left: 3px solid var(--purple-2); }
 .kv { border-top-color: var(--rule); }
 .facts { background: #FBFAF7; border-color: var(--rule-soft); }
-.note { background: linear-gradient(90deg, #F3F1F8, #F7F6F2); border-left-color: var(--accent, var(--mute)); border-radius: 0 10px 10px 0; }
+.note { background: #F8F4FE; border-left-color: var(--purple-2); border-radius: 0 10px 10px 0; }
 .card { border-top: 0; padding: 14px 14px 14px; margin-top: 10px; border-radius: 12px; background: #FBFAF7; border: 1px solid var(--rule-soft); }
 .cards { gap: 0 12px; }
-.day .label { border-top: 0; background: var(--accent, var(--a-sky)); border-radius: 12px; padding: 8px 0; text-align: center; align-self: start; }
+.day .label { border-top: 0; background: var(--lav); border-radius: 12px; padding: 8px 0; text-align: center; align-self: start; }
 .day .label .d { letter-spacing: .2em; }
 .checks li.done { background: #F7F9F4; }
 .progress .bar { height: 6px; border-radius: 3px; }
 .progress .bar i { background: linear-gradient(90deg, var(--navy), var(--navy-2)); border-radius: 3px; }
 
-/* ホーム：城の後ろに淡い光の輪、要点・次にやることもカードに */
+/* ホーム：城（背景の光の輪は虹色に見えるのでなし）、要点・次にやることもカードに */
 .hero { position: relative; }
 .hero img { position: relative; width: min(92vw, 400px); }
-.hero::after {
-  content: ""; position: absolute; left: 50%; top: 120px; width: 340px; height: 260px; transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(201,214,240,.75) 0%, rgba(235,201,196,.35) 45%, transparent 70%);
-  z-index: -1; border-radius: 50%;
-}
 .hero h1 { position: relative; }
 .next { border-radius: 16px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-.next::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--a-gold); }
-.next li .when { color: var(--navy); background: var(--a-gold); border-radius: 10px; padding: 0 8px; height: 22px; line-height: 22px; text-align: center; font-size: 11px; }
+.next::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--purple); }
+.next li .when { color: var(--purple); background: var(--lav); border-radius: 10px; padding: 0 8px; height: 22px; line-height: 22px; text-align: center; font-size: 11px; }
 
-/* 下のもくじは淡い色の帯に */
-.toc { margin-top: 26px; border-top: 0; background: linear-gradient(180deg, rgba(238,242,250,.9), rgba(250,248,243,0)); border-radius: 18px 18px 0 0; }
+.toc { margin-top: 26px; }
 /* ================= Coming soon ================= */
-main > section.soon { text-align: center; padding: 46px 22px 40px; --accent: var(--a-gold); }
+main > section.soon { text-align: center; padding: 46px 22px 40px; }
 .soon-mark { font-family: var(--serif); font-size: 19px; letter-spacing: .2em; color: var(--navy); white-space: nowrap; }
-.soon-mark::before, .soon-mark::after { content: "✦"; color: var(--a-gold); font-size: 14px; margin: 0 8px; vertical-align: 3px; letter-spacing: 0; }
+.soon-mark::before, .soon-mark::after { content: "✦"; color: var(--purple-2); font-size: 14px; margin: 0 8px; vertical-align: 3px; letter-spacing: 0; }
 .soon-title { font-size: 13px; letter-spacing: .2em; color: var(--mute); margin: 6px 0 18px; }
 .soon p:not(.soon-title) { font-size: 14px; color: var(--ink-2); }
 .soon-back { display: inline-block; margin-top: 10px; padding: 10px 22px; border: 1px solid var(--rule); border-radius: 22px; text-decoration: none; font-size: 13px; letter-spacing: .1em; background: #FBFAF7; }
-.soon-tag { display: inline-block; margin-left: 6px; padding: 1px 5px; font-family: var(--sans); font-size: 8.5px; font-weight: 700; letter-spacing: .14em; color: #8A6A1E; background: var(--a-gold); border-radius: 3px; vertical-align: 2px; line-height: 1.5; }
+.soon-tag { display: inline-block; margin-left: 6px; padding: 1px 5px; font-family: var(--sans); font-size: 8.5px; font-weight: 700; letter-spacing: .14em; color: var(--purple); background: var(--lav); border-radius: 3px; vertical-align: 2px; line-height: 1.5; }
 /* ================= アプリへのリンク ================= */
 .app-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px 38px; }
 dd .app-links, section > .app-links { margin-left: 0; margin-top: 8px; }
