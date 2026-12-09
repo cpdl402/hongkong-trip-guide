@@ -10,30 +10,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261209e">
-<script src="assets/theme.js?v=20261209e"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261209f">
+<script src="assets/theme.js?v=20261209f"></script>
 </head>
 <body>
 <main>
 <header class="page-head">
   <div class="en">SHOWS &amp; PARADES</div>
   <h1>ショー・パレード</h1>
-  <p>パレードや夜のショーの情報。</p>
+  <p>パレードや夜のショー、劇場のショーの情報。</p>
 </header>
-<section class="soon">
-  <div class="soon-mark">COMING SOON</div>
-  <p class="soon-title">ただいま準備中</p>
-  <p>3月のショー・パレードのスケジュールがまだ分からないので、分かったら公開します。夜のショー「モーメンタス」は3日目（3/7）にDPAで見る予定。</p>
-  <a class="soon-back" href="index.html">ホームへ戻る</a>
+<section>
+  <div class="note warn"><span class="lbl">時間</span><div>3月の上演時間・回数はまだ分からない（未定）。当日は<strong>公式アプリ</strong>で確認する。</div></div>
+  <ul class="rules">
+    <li><a href="#momentous">モーメンタス</a> — 夜の城のショー</li>
+    <li><a href="#parade">フレンドタスティック！パレード</a> — 昼のパレード</li>
+    <li><a href="#wondrous">ミッキー・アンド・ザ・ワンダラス・ブック</a> — ファンタジーランドの劇場ショー</li>
+    <li><a href="#lionking">フェスティバル・オブ・ザ・ライオンキング</a> — アドベンチャーランドの劇場ショー</li>
+  </ul>
 </section>
-<template id="draft">
-<!-- 公開前の下書き。公開するときは soon セクションを消して、この中身を template の外に戻す -->
+
 <section id="momentous">
-  <h2><span class="no">01</span>夜のショー「モーメンタス」<span class="en">MOMENTOUS</span></h2>
+  <h2><span class="no">01</span>モーメンタス<span class="en">NIGHT SHOW</span></h2>
   <p>キャッスル・オブ・マジカルドリームを舞台にした夜のショー。<strong>3Dプロジェクションマッピング・噴水・レーザー・花火</strong>を組み合わせ、6つのチャプターで約40のディズニーの名場面と、150近いディズニー＆ピクサーのキャラクターが登場する。おなじみの名曲もアレンジされて流れる。</p>
   <p>20周年のあいだはドローンやメインストリートへのプロジェクションを加えた特別版「Party in the Night Sky」だったが、<strong>2026年6月で終了</strong>し、今は通常版に戻っている。</p>
   <dl class="facts">
-    <div><dt>時間</dt><dd>閉園時間ごろ（日によって変わるので当日アプリで確認）</dd></div>
+    <div><dt>時間</dt><dd>未定（閉園時間ごろが多い。当日アプリで確認）</dd></div>
     <div><dt>長さ</dt><dd>約20分</dd></div>
     <div><dt>場所</dt><dd>メインストリートUSA／城の前</dd></div>
     <div><dt>回数</dt><dd>毎晩1回</dd></div>
@@ -51,8 +53,36 @@
   </div>
   <p class="src">DPAの料金は公式サイトの表示（2026年12月時点・販売は2026年12月31日までと表示。3月分は要確認）。ダイニングは利用者のブログ等による目安で、時期により変わる。どちらも公式サイト・アプリで予約。</p>
 </section>
-</template>
+
+<section id="parade">
+  <h2><span class="no">02</span>フレンドタスティック！パレード<span class="en">PARADE</span></h2>
+  <p>20周年（2025年）に始まった、香港ディズニーランド<strong>史上最大のパレード</strong>。11台のフロートと100人以上のパフォーマー、30以上のディズニーの仲間たちが、ダンスと音楽でメインストリートUSAを進む。ダッフィーたちも登場する。</p>
+  <dl class="facts">
+    <div><dt>時間</dt><dd>未定（2026年夏は1日2回）</dd></div>
+    <div><dt>場所</dt><dd>メインストリートUSA</dd></div>
+  </dl>
+  <p class="src">20周年のイベントは2026年6月に終わったが、パレードはその後も続いていた（2026年夏時点）。2027年3月も続くかは未発表なので、直前に公式アプリで確認。</p>
+</section>
+
+<section id="wondrous">
+  <h2><span class="no">03</span>ミッキー・アンド・ザ・ワンダラス・ブック<span class="en">STAGE</span></h2>
+  <p>ファンタジーランドの劇場で上演される、ブロードウェイ風のミュージカルショー。ミッキーとグーフィーが不思議な本を開くと、いろいろなディズニー映画の物語の世界へ。物語ごとのキャラクターと名曲が次々に登場する。</p>
+  <dl class="facts">
+    <div><dt>時間</dt><dd>未定（1日に何回か上演）</dd></div>
+    <div><dt>場所</dt><dd>ファンタジーランド／ストーリーブック・シアター</dd></div>
+  </dl>
+</section>
+
+<section id="lionking">
+  <h2><span class="no">04</span>フェスティバル・オブ・ザ・ライオンキング<span class="en">STAGE</span></h2>
+  <p>アドベンチャーランドの劇場で上演される、『ライオン・キング』のミュージカルショー。客席が舞台を囲む円形の劇場で、歌とダンス、アクロバット、大きな山車（フロート）が登場する迫力のステージ。</p>
+  <dl class="facts">
+    <div><dt>時間</dt><dd>未定（1日に何回か上演）</dd></div>
+    <div><dt>場所</dt><dd>アドベンチャーランド／シアター・イン・ザ・ワイルド</dd></div>
+  </dl>
+  <p class="src">劇場のショーは時期によって休演することがある（2024年秋に一時休演した例あり）。当日の上演は公式アプリで確認。</p>
+</section>
 </main>
-<script src="assets/app.js?v=20261209e"></script>
+<script src="assets/app.js?v=20261209f"></script>
 </body>
 </html>

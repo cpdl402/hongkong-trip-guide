@@ -14,7 +14,7 @@
     ["park.html", "パーク情報", "PARK INFO", "DISNEYLAND", "castle"],
     ["magicaccess.html", "年パス（マジックアクセス）", "MAGIC ACCESS", "DISNEYLAND", "ticket"],
     ["attractions.html", "アトラクション", "ATTRACTIONS", "DISNEYLAND", "star"],
-    ["shows.html", "ショー・パレード", "SHOWS & PARADES", "DISNEYLAND", "spark", "soon"],
+    ["shows.html", "ショー・パレード", "SHOWS & PARADES", "DISNEYLAND", "spark"],
     ["greeting.html", "キャラクター・グリーティング", "GREETINGS", "DISNEYLAND", "heart"],
     ["map.html", "パークマップ", "PARK MAP", "DISNEYLAND", "map"],
     ["budget.html", "費用", "BUDGET", "OTHERS", "yen"],
